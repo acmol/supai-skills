@@ -34,7 +34,7 @@
 SUPAI_EGRESS_ALLOW=<逗号或空白分隔：CIDR / IP / 域名 / *.域名，可带 :端口>
 ```
 
-然后重建 egress 容器让它生效（`docker compose up -d egress`，不影响 Runner）。写法见 `supai/egress/policy.py` 顶部。注意：`open.volcengineapi.com` 是公网域名，**默认就不被策略拒绝**；若它仍不通，先区分三种原因：宿主机上游代理（`SUPAI_UPSTREAM_PROXY`）出口策略、域名解析结果落在被禁网段（如 CGNAT 100.64/10）、或 DNS。判断方法：在宿主机上 `curl -sv https://open.volcengineapi.com/`，对比经代理的结果。
+然后重建 egress 容器让它生效（`docker compose up -d egress`，不影响 Runner）。写法见 `supai/egress/policy.py` 顶部。实测（2026-11-30）：`CONNECT open.volcengineapi.com:443` 返回 403，是 egress 目的地策略拒绝（多半因为宿主机在火山云内、该域名解析到 100.x 内网段）。解法就是把 `open.volcengineapi.com:443` 写进宿主机 `SUPAI_EGRESS_ALLOW` 并重建 egress（需宿主机 shell，见第 1 节设备路径）。`api.cloudflare.com` 可达（实测 HTTP 401，说明路径通但环境里的 `CLOUDFLARE_API_TOKEN` 被拒，用前先 `/user/tokens/verify`）。
 
 ## 3. 凭据变量（只列名与用途，值永不打印）
 
@@ -70,6 +70,7 @@ SUPAI_EGRESS_ALLOW=<逗号或空白分隔：CIDR / IP / 域名 / *.域名，可�
 ## 5. 用户已答复的事实（问过一次就记在这里；格式：日期｜来源｜内容）
 
 - 2026-11-23｜用户：宿主机可 `ssh root@172.31.0.1`（现已被 #272 隔离，改走设备能力）；线上部署目录 `/opt/supai/deploy`；只改配置、不重启，“部署”须明确说。
+- 2026-11-30｜用户（Task 882）：用户电脑浏览器装了 supai 插件，说里面已登录火山云；Task 882 实测「Chrome 浏览器」设备（gui.browser，租约已批）打开 console.volcengine.com 被重定向到 signin 登录页（未登录/会话过期），需用户在该浏览器重新登录一次后 `browser_call` 才能操作控制台。
 - 2026-11-30｜用户（Task 882）：火山云 / 宿主机类事项不要再找用户，Agent 自己查到；确实找不到才问一次并记录在本节。
 
 （后续答复在此追加。）

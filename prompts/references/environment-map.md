@@ -12,13 +12,13 @@
 
 | 目标 | 路径 | 能不能用 / 需要什么 |
 |---|---|---|
-| 宿主机 shell | Task 内直接 `ssh root@172.31.0.1`（`SUPAI_SSH_KEY_FILE`） | **不能**：#272 后 Runner 到网关只放行 api:8080 / 代理 :3128 / DNS，SSH 被代理/防火墙拒（实测 `Proxy error 403`）。不要再试，不是密钥问题 |
+| 宿主机 shell | `ssh root@14.103.36.220`（宿主机**公网 IP**，密钥 `/run/secrets/ssh_key`，ssh 配置已自动走 egress 代理 CONNECT，实测 2026-11-30 **可用**，无需租约） | ✅ 首选路径。注意：`ssh root@172.31.0.1`（内网网关）**不能**用：#272 后 Runner 到网关只放行 api:8080 / 代理 :3128 / DNS，SSH 被代理/防火墙拒（实测 `Proxy error 403`）。不要再试，不是密钥问题 |
 | 宿主机 shell | 平台设备能力：`list_devices_web_api_devices_get` → `request_device_lease(capabilities=["cli"])` → `device_exec` | 设备是用户自己的机器（目前“我的电脑”= 用户的 Mac，`cli` + `gui.browser`），**不是宿主机本身**；要宿主机 shell，须从该设备再 ssh 到宿主机（宿主机公网地址见下“用户已答复的事实”）。租约要用户在审批卡点一次批准（建议选“仅本 Task”/限时）；批准前 `device_exec` 返回 403 NoLease |
 | 部署状态 | `get_deploy_status`（只读） | 属主是管理员即可，实测可用，无需审批 |
 | 重启/部署 | `restart_service`（要 ack 固定文本） | 仅管理员；**必须用户明确说“部署”**，且是极严重操作，不走提权 |
 | 部署日志 | Web `/web/api/admin/deploy/{id}/logs` | 故意不做成 Agent 操作（避免日志进对话） |
 | 环境变量（平台层） | `list_global_env` / `list_user_env`（以及对应的 set/delete 操作，用 `supai_tool_search "env"` 找） | 三级：Admin 全局 < 用户 < Task。管理员能看到全局值（**别打印**）。这些只影响 Runner 的环境，**不影响宿主机 `deploy/.env`、egress 容器** |
-| 宿主机配置 | 宿主机 `/opt/supai/deploy/.env`（线上部署目录；`/root/supai-release` 只是发布源码） | 只能经宿主机 shell 改（设备能力里 ssh），没有平台 API。用户 2026-11-23 授权：可改配置，**不重启**；重建 egress 容器属于“重启”，列入需确认 |
+| 宿主机配置 | 真实 `.env` 在宿主机 **`/root/agent-platform/deploy/.env`**（`/opt/supai/deploy` 是 deploy 容器内路径，宿主机上只有 litellm 目录；2026-11-30 实测） | 只能经宿主机 shell 改（设备能力里 ssh），没有平台 API。用户 2026-11-23 授权：可改配置，**不重启**；重建 egress 容器属于“重启”，列入需确认 |
 | 数据目录 | `/data`（用户所有 Task 共享，永久）：`memory/`、`secrets/`、`k8s-supai/`、`shared/` | 直接读写；不要 cat 密钥文件 |
 | 其他 Task 的 workspace | `/task/<编号>/`（只读，`create_task(mount_task_dir=…)`） | 需创建时挂载 |
 | K8s 测试集群 | `export KUBECONFIG=/data/k8s-supai/admin-kc.yaml; /data/k8s-supai/bin/kubectl …`；平台用 `supai-controller.kubeconfig`（仅 `supai-runners` 命名空间） | 可用（VKE cn-shanghai，Task 858 建）。说明见 `/data/k8s-supai/README.txt`（不要 cat kubeconfig） |
@@ -71,6 +71,8 @@ SUPAI_EGRESS_ALLOW=<逗号或空白分隔：CIDR / IP / 域名 / *.域名，可�
 
 - 2026-11-23｜用户：宿主机可 `ssh root@172.31.0.1`（现已被 #272 隔离，改走设备能力）；线上部署目录 `/opt/supai/deploy`；只改配置、不重启，“部署”须明确说。
 - 2026-11-30｜用户（Task 882）：用户电脑浏览器装了 supai 插件，说里面已登录火山云；Task 882 实测「Chrome 浏览器」设备（gui.browser，租约已批）打开 console.volcengine.com 被重定向到 signin 登录页（未登录/会话过期），需用户在该浏览器重新登录一次后 `browser_call` 才能操作控制台。
+- 2026-11-30｜用户语音（Task 882）：宿主机有公网 IP 14.103.36.220，Task 里 ssh 这个公网 IP 即可（不要用 172.31.0.1）。已实测可连：宿主机 hostname `acmol`，内存约 7.7GB 可用约 2.3GB；容器含 supai-*、cf-tunnel；egress 的上游代理是宿主机 `127.0.0.1:10809`；`open.volcengineapi.com` 在宿主机解析到 `100.96.1.20`（CGNAT 内网段，所以被 egress 403）。
+- 2026-11-30｜Task 882 已做：宿主机 `.env` 加 `SUPAI_EGRESS_ALLOW=open.volcengineapi.com:443`（备份 `.env.bak.20261130-882`），**尚未重建 egress 容器，未生效**；已生成 WireGuard 密钥 `/etc/wireguard/supai.key`（0600），公钥 `uRxytY6ztnGlsy3hmYD3sIYQLeusjQKb3sJOc0j6mik=`（宿主机没装 wireguard-tools，用 openssl 生成）。
 - 2026-11-30｜用户（Task 882）：火山云 / 宿主机类事项不要再找用户，Agent 自己查到；确实找不到才问一次并记录在本节。
 
 （后续答复在此追加。）

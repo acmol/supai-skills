@@ -13,6 +13,7 @@ description: supai 平台提示词类约定（Agent 行为规范）。向用户�
 |---|---|---|
 | 向用户提问、让用户选择或确认 | [inject/ask-user.md](inject/ask-user.md) | [references/asking-the-user.md](references/asking-the-user.md) |
 | 写给用户看的报告（publish_report）：结论先行、说人话、多图 | [inject/report.md](inject/report.md) | [references/writing-reports.md](references/writing-reports.md) |
+| 火山云 / 宿主机 / 部署 / 环境类需求：先查地图，不要找用户，问也只问一次并记下 | [inject/environment.md](inject/environment.md) | [references/environment-map.md](references/environment-map.md) |
 
 ## 约定（给维护者）
 

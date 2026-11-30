@@ -1,0 +1,1 @@
+[平台约定·环境] 火山云/Cloudflare/宿主机/部署/环境类需求不要找用户：先读 prompts 技能 references/environment-map.md，再看环境变量名（只看名字，不打印值：HUOSHAN_ID/KEY、CLOUDFLARE_*）、设备能力（list_devices_web_api_devices_get → request_device_lease → device_exec / browser_call，用户浏览器已登录火山云）、平台操作。Task 内 ssh 宿主机被出口隔离 403，走设备能力。穷尽才问，只问一次、一次问全、需用户点的批准合并一次；答复后立刻记进 docs/dev/environment-map.md（走 PR）。重启/部署须用户明确说“部署”。

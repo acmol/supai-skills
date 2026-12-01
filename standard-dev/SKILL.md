@@ -10,7 +10,7 @@ description: 标准研发流程。开展有明确交付要求的软件开发、�
 ## 开始与恢复
 
 1. 先读任务原始指令、关联目标和仓库规则；仓库有 `docs/memory/README.md` 时先读索引。确认本 Task 是开发责任方，辅助验收不占第二个开发责任槽。
-2. 调用 `workflow_status`：已有本任务实例就恢复，不能再开一个简单实例绕过旧约束。没有实例时，读取并注册 [references/workflow-template.json](references/workflow-template.json)，以 `standard-dev` 启动，绑定 `task_dir` 为本任务产物根目录。不要覆盖别的任务正在使用的模板版本。注册模板不能指定起始阶段，新实例从首阶段开始；修订现有实例优先使用 `workflow_upgrade`，当前阶段必须仍在新模板中，不能借重新启动跳过未满足的要求。
+2. 调用 `workflow_status`：已有本任务实例就恢复，不能再开一个简单实例绕过旧约束。没有实例时，读取并注册 [references/workflow-template.json](references/workflow-template.json)，以 `standard-dev` 启动，绑定 `task_dir` 为本任务产物根目录。不要覆盖别的任务正在使用的模板版本。当前接口注册模板不能指定起始阶段，新实例从首阶段开始；修订实例优先使用 `workflow_upgrade`，现有工具要求当前阶段仍在新版中。目标能力是允许写明 reason 并指定新版承接阶段，给 Agent 正常调整流程的灵活度，见平台依赖说明；没有该参数时不要编造或借重启伪造要求已满足。
 3. 启动、恢复、上下文压缩后和每次切阶段，都重新读当前手册和 `{task_dir}/standard-dev/requirements.md`。手册里的 `{task_dir}` 不一定自动展开；**以 `workflow_status.required_outputs[].path` 的实际路径为准**，不要创建名字含花括号的目录。
 4. 先按当前阶段做事；离开前等待写入/测试真正完成，确认非空产物，阅读关键内容，再按合法边调用流转。被拒先纠正、补证据，不能写一句说明便继续下一阶段。
 

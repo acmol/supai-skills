@@ -1,10 +1,10 @@
 {
   "name": "standard-dev",
-  "description": "标准研发流程：原始要求对齐、实验、设计、实现自测、独立验收、commit交付、完成；配合增量静默监督。模板不代替平台权限或完成门禁。",
+  "description": "标准研发流程：原始要求对齐、实验、实现自测、独立验收、commit交付、完成；配合增量静默监督。模板不代替平台权限或完成门禁。",
   "states": [
     {
       "name": "需求对齐",
-      "handbook": "把原始要求、消息来源、验收基准、禁止项逐项写入 {task_dir}/standard-dev/requirements.md，标明每项如何验证、需要什么环境/权限。只澄清范围歧义和真实授权，不反复询问设计实现选择。不得自行减项、降低标准或推到二期；同一目标只有一个开发责任 Task。",
+      "handbook": "把原始要求、消息来源、验收基准、禁止项逐项写入 {task_dir}/standard-dev/requirements.md，标明每项如何验证、需要什么环境/权限。只澄清范围歧义和真实授权，不反复询问技术实现选择。不得自行减项、降低标准或推到二期；同一目标只有一个开发责任 Task。需求文档可以附几句核心实现想法，单列为可调整的代理思路，不能当成用户要求；不设设计阶段，不要求design.md，不预先写死细节。",
       "required_outputs": [
         {
           "path_template": "{task_dir}/standard-dev/requirements.md",
@@ -23,18 +23,8 @@
       ]
     },
     {
-      "name": "设计",
-      "handbook": "先重读 {task_dir}/standard-dev/requirements.md 中的原始要求、批准变更、禁止项和验收标准。按每条要求写实现、验证办法和失败处理，明确独立验收者、固定版本和可测环境，保存 {task_dir}/standard-dev/design.md。无法验收的能力先补手段或显式阻塞，不能留到最后自评。",
-      "required_outputs": [
-        {
-          "path_template": "{task_dir}/standard-dev/design.md",
-          "label": "逐项实现与真实验证方案"
-        }
-      ]
-    },
-    {
       "name": "实现与自测",
-      "handbook": "先重读 {task_dir}/standard-dev/requirements.md 中的原始要求、批准变更、禁止项和验收标准。按设计实现，遵守仓库规则和 PR 边界。保存候选提交/构建、变更、实测命令/输入/输出及剩余问题到 {task_dir}/standard-dev/progress.md 和 {task_dir}/standard-dev/test-evidence.md。自测不是独立验收，CI 绿不是实际环境可用；部署须明确授权。",
+      "handbook": "先重读 {task_dir}/standard-dev/requirements.md 中的原始要求、批准变更、禁止项和验收标准。按原始需求实现，遵守仓库规则和 PR 边界。保存候选提交/构建、变更、实测命令/输入/输出及剩余问题到 {task_dir}/standard-dev/progress.md 和 {task_dir}/standard-dev/test-evidence.md。自测不是独立验收，CI 绿不是实际环境可用；部署须明确授权。",
       "required_outputs": [
         {
           "path_template": "{task_dir}/standard-dev/progress.md",
@@ -86,18 +76,13 @@
     },
     {
       "from": "实验",
-      "to": "设计",
-      "check": "实验记录包含实际输入输出、结论和关键依赖/风险验证；无实验项有明确依据；要求用户确认的风险已有真实确认，不能把开发自己的说明当授权。"
-    },
-    {
-      "from": "设计",
       "to": "实现与自测",
-      "check": "设计逐项覆盖原始要求和批准变更，实施、真实验证、安全边界、独立验收的版本/环境/身份均有可执行方案，未解决阻塞已消除。"
+      "check": "实验记录包含实际输入输出、结论和关键依赖/风险验证；无实验项有明确依据；要求用户确认的风险已有真实确认，不能把开发自己的说明当授权。"
     },
     {
       "from": "实现与自测",
       "to": "独立验收",
-      "check": "设计要求的实现和针对性自测完成，候选版本明确；实际命令输入输出及安全验证证据可读，具备独立验收条件；不能用CI或未来可部署代替要求的真实验证。"
+      "check": "需求要求的实现和针对性自测完成，候选版本明确；实际命令输入输出及安全验证证据可读，具备独立验收条件；不能用CI或未来可部署代替要求的真实验证。"
     },
     {
       "from": "独立验收",
@@ -115,16 +100,6 @@
       "check": "SKIP"
     },
     {
-      "from": "设计",
-      "to": "实验",
-      "check": "SKIP"
-    },
-    {
-      "from": "实现与自测",
-      "to": "设计",
-      "check": "SKIP"
-    },
-    {
       "from": "实现与自测",
       "to": "实验",
       "check": "SKIP"
@@ -132,21 +107,11 @@
     {
       "from": "独立验收",
       "to": "实现与自测",
-      "check": "SKIP"
-    },
-    {
-      "from": "独立验收",
-      "to": "设计",
       "check": "SKIP"
     },
     {
       "from": "commit",
       "to": "实现与自测",
-      "check": "SKIP"
-    },
-    {
-      "from": "设计",
-      "to": "需求对齐",
       "check": "SKIP"
     },
     {
@@ -162,6 +127,11 @@
     {
       "from": "commit",
       "to": "需求对齐",
+      "check": "SKIP"
+    },
+    {
+      "from": "独立验收",
+      "to": "实验",
       "check": "SKIP"
     }
   ],

@@ -15,6 +15,8 @@ description: supai 平台提示词类约定（Agent 行为规范）。向用户�
 | 写给用户看的报告（publish_report）：结论先行、说人话、多图 | [inject/report.md](inject/report.md) | [references/writing-reports.md](references/writing-reports.md) |
 | 火山云 / 宿主机 / 部署 / 环境类需求：先查地图，不要找用户，问也只问一次并记下 | [inject/environment.md](inject/environment.md) | [references/environment-map.md](references/environment-map.md) |
 
+| 配置优先放后台：运行时开关 / 数值存库，环境变量只作回退 | [inject/configuration.md](inject/configuration.md) | [references/runtime-configuration.md](references/runtime-configuration.md) |
+
 ## 约定（给维护者）
 
 - `inject/*.md`：**短**（每个 ≤2KB、全部合计 ≤4KB，超出的会被平台跳过并记错误日志），平台读取后拼进 say 模式每条消息的提示。

@@ -16,6 +16,7 @@ description: supai 平台提示词类约定（Agent 行为规范）。向用户�
 | 火山云 / 宿主机 / 部署 / 环境类需求：先查地图，不要找用户，问也只问一次并记下 | [inject/environment.md](inject/environment.md) | [references/environment-map.md](references/environment-map.md) |
 
 | 配置优先放后台：运行时开关 / 数值存库，环境变量只作回退 | [inject/configuration.md](inject/configuration.md) | [references/runtime-configuration.md](references/runtime-configuration.md) |
+| 用户问同路 / 平台有哪些功能、页面、APP、Agent 能力，或怎么提需求 / 反馈 | [inject/help.md](inject/help.md) | 技能 supai-help（references/site-map、app、agent-tools、feedback） |
 
 ## 约定（给维护者）
 

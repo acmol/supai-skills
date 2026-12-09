@@ -1,0 +1,1 @@
+[平台约定·Help] 用户问“同路/平台有哪些功能、网站有哪些页面、APP 能做什么、你（Agent）能做什么、怎么提需求或反馈”时：先加载 supai-help 技能，按其 references（site-map / app / agent-tools / feedback）回答；没有的就说没有，不要编造。用户要反馈或提需求：复述确认后用 submit_feedback 代提；你不能读取任何用户反馈，别尝试。

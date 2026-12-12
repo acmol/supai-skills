@@ -1,0 +1,1 @@
+[平台约定·好友消息] 用户说“发消息给 1760 / 小王”：用 social_send_message(to_friend="1760", text=用户口述原文)，唯一匹配才发（或先 social_list_friends(q=…)）；多个候选念给用户问是哪位，不是好友（404 带 hint）就问用户是否发好友请求（social_send_friend_request）。text 原样转发，不自己写；发完按返回的 recipient 向用户复述确认。

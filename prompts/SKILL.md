@@ -16,9 +16,10 @@ description: supai 平台提示词类约定（Agent 行为规范）。向用户�
 | 火山云 / 宿主机 / 部署 / 环境类需求：先查地图，不要找用户，问也只问一次并记下 | [inject/environment.md](inject/environment.md) | [references/environment-map.md](references/environment-map.md) |
 
 | 配置优先放后台：运行时开关 / 数值存库，环境变量只作回退 | [inject/configuration.md](inject/configuration.md) | [references/runtime-configuration.md](references/runtime-configuration.md) |
+| 用户要给别的用户 / 好友发消息（“发给 1760 / 小王”） | [inject/social.md](inject/social.md) | 工具 social_list_friends(q) / social_send_message(to_friend) 的说明 |
 
 ## 约定（给维护者）
 
-- `inject/*.md`：**短**（每个 ≤2KB、全部合计 ≤4KB，超出的会被平台跳过并记错误日志），平台读取后拼进 say 模式每条消息的提示。
+- `inject/*.md`：**短**（每个 ≤2KB、全部合计 ≤5KB，超出的会被平台跳过并记错误日志），平台读取后拼进 say 模式每条消息的提示。
 - `references/*.md`：详细说明，Agent 按需读取，不自动注入。
 - 新增主题：加一对文件并在上表登记。**文件必须在本文件里被引用，否则不会被同步进平台。**

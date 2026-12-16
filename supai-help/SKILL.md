@@ -1,6 +1,6 @@
 ---
 name: supai-help
-description: supai 平台使用手册。当用户询问 supai 平台怎么用、有哪些命令或功能（/status、/stop、/esc、/clear、/task、/steer、/timer、/ssh、/connect github）、Task 状态与生命周期、群聊权限与 untrusted 消息、/data 持久化与配额、定时器、Web 管理端登录与 SSH 密钥页、GitHub 授权失效，或 Task 没反应、被 stop、服务不通等平台故障时使用。任务本身的内容（写代码、查资料等）不要用本技能。
+description: supai 平台使用手册。当用户询问 supai 平台怎么用、有哪些命令或功能（/status、/stop、/esc、/clear、/task、/steer、/timer、/ssh、/connect github）、Task 状态与生命周期、群聊权限与 untrusted 消息、/data 持久化与配额、定时器、Web 管理端登录与 SSH 密钥页、GitHub 授权失效，或 Task 没反应、被 stop、服务不通等平台故障，或问「同路」网站有哪些页面、Android App 有什么功能、Agent 能做什么/有哪些工具、怎么提需求或反馈（反馈在哪提、谁能看）时使用。任务本身的内容（写代码、查资料等）不要用本技能。
 ---
 
 # supai-help：supai 平台使用手册
@@ -24,6 +24,10 @@ description: supai 平台使用手册。当用户询问 supai 平台怎么用、
 | Web 管理端、登录、审批、SSH 密钥页 | [references/web.md](references/web.md) |
 | SSH 密钥（/ssh）与风险 | [references/ssh-key.md](references/ssh-key.md) |
 | Task 里能调用的平台 API 工具 | [references/platform-api.md](references/platform-api.md) |
+| 网站有哪些页面、各页面做什么、谁能用 | [references/site-map.md](references/site-map.md)（自动生成） |
+| Android App 有什么功能 | [references/app.md](references/app.md) |
+| Agent 有哪些平台工具（自动生成清单） | [references/agent-tools.md](references/agent-tools.md) |
+| 怎么提需求/反馈、谁能看、Agent 能否读反馈 | [references/feedback.md](references/feedback.md) |
 | 没反应、被 stop、GitHub 403、部署后不通 | [references/troubleshooting.md](references/troubleshooting.md) |
 
 ## 回答准则

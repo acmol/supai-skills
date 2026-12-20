@@ -310,7 +310,7 @@
 | `global_env_names_web_api_global_env_names_get` | Global Env Names |
 | `goal_artifacts` | 目标登记的交付报告 / 关键文件 / PR / 链接，以及关联 Task 发布的报告 |
 | `goal_history` | 目标的 workflow 审计事件（含 check 与证据指针、产出是否存在） |
-| `goal_independent_verdict` | 独立验收 Task 记录验收结论（只审证据）：通过 = 自动把目标转“完成”（有需属主的标注 / 待答复决策 / 需属主亲自验的条目时留给属主），不通过 = 退 |
+| `goal_independent_verdict` | 独立验收 Task 记录验收结论（只审证据）：通过默认自动把目标转“完成”（仅待答决策 / 额外花钱或禁区标注 spend/delete_data/forbidden 留给属主，deploy/real_device 等常规提示仅留痕不阻塞；严禁因无物理真机判 needs_owner、打回或弹决策卡，允许在真机实验前通过合并，但借口“留给真机”跳过无头浏览器等 AI 可测项必须 fail），不通过 = 退回“进行中” |
 | `goal_pr_status` | 目标的 PR 合并情况：登记的 pr 产物与关联 Task 结果里的 GitHub PR 链接，用你的 GitHub 授权只读查询 merged / open  |
 | `goal_timeline` | 目标时间线（创建、编辑、指派、评论、转移、文件、登记） |
 | `goal_transition` | 目标转移（同一核心判定：硬检查必需产出 + 软检查 check_result）；被拒绝时 ok=false 并写审计。任何未完成状态都能转入「搁置」（必须写 r |
@@ -443,7 +443,7 @@
 | `publish_report` | 发布一个 HTML 报告，返回可分享的链接和 report_id |
 | `publish_site` | 发布站点包（zip）：新建临时站，或给已有站点发布新版本 |
 | `put_goal_file` | 写入目标文件（如 brief.md、acceptance.md；路径相对 {goal_dir}） |
-| `raise_goal_decision` | 登记需要用户答复的决策项。像助理向老板汇报：读者不需要上下文、目标号或其他链接就能拍板。按时间顺序写 background 这是什么事/前因、status_qu |
+| `raise_goal_decision` | 登记需要用户答复的决策项（仅限需求澄清 / 额外花钱 / 禁区不可逆；设计与实现取舍以及“能否在真机实验前通过/合并”严禁登记）。像助理向老板汇报：读者不需要上下文、目标号或其他链接就能拍板 |
 | `refresh_models_web_api_models_accounts__aid__models_refresh_post` | Refresh Models |
 | `refresh_my_model_account_models` | 用属主自己账号的 Key 查询供应商支持的模型并合并进目录（新模型默认不勾选） |
 | `regenerate_my_ssh_key` | 重新生成我的 SSH 密钥：旧密钥立即失效并删除（同飞书 /ssh regen） |
